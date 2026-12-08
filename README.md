@@ -1,4 +1,14 @@
-# Vaultix (Windows)
+# Valcanum (Windows)
+
+> **Catatan rebranding**: aplikasi ini sebelumnya bernama **Vaultix**,
+> sekarang resmi berganti nama jadi **Valcanum**. Kalau Anda upgrade
+> dari versi lama, folder config di `%USERPROFILE%\.vaultix\`
+> **otomatis dimigrasikan** ke `%USERPROFILE%\.valcanum\` saat aplikasi
+> pertama kali dijalankan — semua vault, folder terdaftar, dan
+> pengaturan Anda tidak hilang, tidak perlu setup ulang. Beberapa
+> identitas internal (format file terenkripsi `.vaultixenc`, ID
+> Security Key) sengaja **tidak diubah** supaya data/kredensial lama
+> tetap kompatibel.
 
 Aplikasi desktop untuk mendaftarkan folder pilihan, lalu mengelola dua
 aksi independen terhadapnya: **Sembunyikan** dan **Kunci** — keduanya bisa
@@ -20,7 +30,7 @@ diulang-ulang kapan saja, tidak sekali pakai.
 4. **Kunci / Buka Kunci** (butuh password master) — folder diberi/dihapus
    izin **Deny (Modify)** lewat `icacls` (NTFS permission) untuk akun
    Windows Anda saat ini, sehingga folder benar-benar tidak bisa dibuka
-   ("Access is denied") sampai dibuka lagi lewat Vaultix dengan password
+   ("Access is denied") sampai dibuka lagi lewat Valcanum dengan password
    yang benar. Ini proteksi akses sungguhan, bukan sekadar sembunyi —
    tapi tetap **bukan enkripsi**: isi file tidak diubah sama sekali.
 5. **Kunci & Sembunyikan** / **Buka Kunci & Tampilkan** — tombol gabungan
@@ -82,10 +92,10 @@ Windows) + Security Event Log:
 - Bisa dinonaktifkan lagi lewat "Nonaktifkan Audit untuk Folder
   Tercentang".
 - **Perhatian**: folder yang sering diakses akan menghasilkan banyak
-  entri log di Security Event Log Windows (bukan cuma di Vaultix) -
+  entri log di Security Event Log Windows (bukan cuma di Valcanum) -
   aktifkan hanya untuk folder yang benar-benar perlu dipantau ketat.
 
-## Roadmap Vaultix 1.2
+## Roadmap Valcanum 1.2
 
 Fitur-fitur besar berikut sedang dikerjakan bertahap, dari yang paling
 mudah ke paling kompleks:
@@ -100,7 +110,7 @@ mudah ke paling kompleks:
 7. ✅ **Mode Encryption terpisah** — selesai (lihat di bawah).
 8. ✅ **Screenshot/Recording Protection** — selesai dengan batasan yang
    sudah diketahui sejak awal (lihat di bawah): hanya melindungi jendela
-   Vaultix sendiri, TIDAK melindungi File Explorer asli.
+   Valcanum sendiri, TIDAK melindungi File Explorer asli.
 9. ✅ **Decoy Vault** — selesai dengan batasan yang perlu dipahami
    (lihat di bawah): bukan perlindungan level forensik.
 10. ✅ **Security Key (FIDO2)** — selesai, ditandai **BETA** (lihat di
@@ -135,7 +145,7 @@ tidak berpura-pura menampilkan fitur yang belum ada.
 - **Vault Security** — skor komposit dari kekuatan password + rasio
   folder yang terkunci (Kuat/Sedang/Lemah).
 - **Encryption** — saat ini selalu "Nonaktif (mode: Kunci NTFS)" karena
-  Vaultix belum punya mode enkripsi sungguhan (ada di roadmap #7).
+  Valcanum belum punya mode enkripsi sungguhan (ada di roadmap #7).
 - **Password** — kekuatan password master (Lemah/Sedang/Kuat), dihitung
   dari panjang & variasi karakter saat password dibuat/diganti.
 - **Auto Lock** — saat ini selalu "Nonaktif" (roadmap #4, belum
@@ -254,7 +264,7 @@ tidak ada data yang hilang, tidak perlu setup ulang.
 - **"+ Vault"** — buat vault baru dengan nama & password master sendiri.
 - **"Ganti Nama"** — ubah nama vault yang sedang aktif.
 - **"Hapus Vault Ini"** (di halaman Settings, butuh verifikasi password)
-  — melepas vault dari daftar Vaultix. Folder aslinya tidak dihapus,
+  — melepas vault dari daftar Valcanum. Folder aslinya tidak dihapus,
   hanya lepas dari pengelolaan aplikasi. Tidak bisa menghapus vault
   terakhir (minimal harus ada 1).
 - **Auto Lock berjalan independen per vault** — bahkan vault yang
@@ -286,7 +296,7 @@ karena secara fisik itu folder yang sama di disk.
 Sempat dicoba diimplementasikan pakai `UserConsentVerifier` (API
 Windows yang otomatis memunculkan PIN Hello/sidik jari/wajah, mana saja
 yang sudah terdaftar user). Setelah diuji langsung, ternyata API polos
-ini **tidak berfungsi untuk aplikasi desktop klasik** seperti Vaultix
+ini **tidak berfungsi untuk aplikasi desktop klasik** seperti Valcanum
 (Python + Tkinter) — selalu gagal dengan error `[WinError -2147019873]
 The group or resource is not in the correct state`, bahkan setelah COM
 diinisialisasi STA dengan benar.
@@ -365,20 +375,20 @@ Diakses lewat halaman **Settings → Recovery Key → "Buat Sekarang"**
 (atau otomatis ditawarkan tepat setelah password pertama kali dibuat).
 
 **Cara kerja:**
-- Vaultix membuat kode acak 32 karakter (format `XXXX-XXXX-...` x8),
+- Valcanum membuat kode acak 32 karakter (format `XXXX-XXXX-...` x8),
   ditampilkan **SEKALI SAJA** — Anda harus menyimpannya sendiri (salin,
   atau kirim ke email lewat aplikasi email default Anda).
-- Yang disimpan Vaultix hanya **hash-nya** (PBKDF2 + salt), sama seperti
+- Yang disimpan Valcanum hanya **hash-nya** (PBKDF2 + salt), sama seperti
   password — bukan kode aslinya.
 - Kalau lupa password: di dialog verifikasi akan muncul tautan **"Lupa
   password? Gunakan Recovery Key"** (hanya muncul kalau vault itu sudah
   punya recovery key). Masukkan kode recovery, kalau benar Anda diminta
   membuat password master baru.
 
-**Kirim ke email — tanpa Vaultix menyimpan kredensial email Anda:**
+**Kirim ke email — tanpa Valcanum menyimpan kredensial email Anda:**
 tombol "Kirim ke Email" membuka **aplikasi email default** di
 komputer Anda (lewat `mailto:`) dengan draft sudah terisi kode
-recovery-nya — Anda yang meninjau dan mengirim sendiri. Vaultix tidak
+recovery-nya — Anda yang meninjau dan mengirim sendiri. Valcanum tidak
 pernah menyimpan alamat email, password email, atau kredensial SMTP
 apa pun; ini sengaja dihindari karena kalau akun email diretas, itu
 akan langsung membocorkan akses recovery vault juga.
@@ -439,7 +449,7 @@ diapa-apakan.
 Toggle **global** (bukan per-vault/per-folder) di halaman Settings.
 Sesuai catatan feasibility yang sudah disampaikan sejak awal roadmap:
 
-**Yang dilindungi**: jendela Vaultix sendiri — daftar folder, dialog
+**Yang dilindungi**: jendela Valcanum sendiri — daftar folder, dialog
 Recovery Key, dialog password/PIN, dan Riwayat Akses Folder. Jendela
 akan tampil **hitam/kosong** kalau ada yang mencoba screenshot,
 merekam layar, atau melakukan remote desktop/screen share saat jendela
@@ -449,7 +459,7 @@ langsung di layar sendiri.
 **Yang TIDAK dilindungi**: isi folder asli yang dibuka lewat File
 Explorer Windows. Itu proses Windows terpisah yang tidak bisa
 dikendalikan dari aplikasi lain — baru bisa diatasi kalau suatu saat
-dibangun file browser custom di dalam Vaultix sendiri (bukan
+dibangun file browser custom di dalam Valcanum sendiri (bukan
 mengandalkan Explorer bawaan).
 
 **Detail teknis**: pakai Windows API `SetWindowDisplayAffinity` dengan
@@ -533,7 +543,7 @@ teruji saat Anda coba langsung.
   saat diminta.
 - Kredensial yang tersimpan adalah **kunci publik & credential ID**
   saja (standar WebAuthn/FIDO2) — kunci privatnya tetap di dalam
-  hardware, tidak pernah keluar/tersimpan di Vaultix.
+  hardware, tidak pernah keluar/tersimpan di Valcanum.
 - Setelah terdaftar, dialog verifikasi menawarkan "pakai Security Key?"
   sebelum jatuh ke password/PIN biasa — sama seperti pola Windows Hello.
 - Semua operasi dibungkus try/except penuh dan berjalan di background
@@ -546,15 +556,15 @@ teruji saat Anda coba langsung.
 ## Fitur Baru: Clipboard Protection
 
 Toggle **global** di halaman Settings, **aktif secara default**. Dua
-lapis perlindungan untuk teks sensitif yang disalin dari Vaultix
+lapis perlindungan untuk teks sensitif yang disalin dari Valcanum
 (saat ini dipakai di tombol "Salin" pada dialog Recovery Key):
 
 1. **Auto-clear** — clipboard otomatis dibersihkan beberapa detik
    setelah disalin (default 30 detik, bisa diubah lewat tombol
    "Konfigurasi"). Kalau Anda sudah menyalin sesuatu yang lain sebelum
-   waktunya habis, Vaultix tidak akan menghapusnya — hanya membersihkan
+   waktunya habis, Valcanum tidak akan menghapusnya — hanya membersihkan
    kalau isi clipboard masih sama persis dengan yang disalin dari
-   Vaultix.
+   Valcanum.
 2. **Dikecualikan dari Clipboard History & Cloud Sync Windows** — pakai
    format clipboard khusus yang didukung Windows 10+
    (`CanIncludeInClipboardHistory`, `CanUploadToCloudClipboard`,
@@ -640,7 +650,127 @@ tepat. Aksi lain (Sembunyikan/Kunci/Gabungan) tidak terpengaruh bug ini
 karena mereka hanya perlu me-refresh halaman Folders yang sedang aktif
 sendiri, yang sudah otomatis benar dari awal.
 
+## Roadmap Valcanum 2.1
+
+1. ✅ **Ganti nama jadi Valcanum** — selesai. Folder config lama
+   (`%USERPROFILE%\.vaultix\`) otomatis dimigrasikan ke yang baru
+   (`%USERPROFILE%\.valcanum\`) tanpa kehilangan data. Beberapa
+   identitas internal (`.vaultixenc`, ID Security Key) sengaja tidak
+   diganti demi kompatibilitas.
+2. ✅ **Halaman About** — selesai (lihat di bawah).
+3. ✅ **Font lebih profesional** — selesai (lihat di bawah).
+4. ✅ **Custom Theme/Skin bernama unik** — selesai, 5 tema baru + default
+   (lihat di bawah).
+5. ✅ **Bahasa penuh** — selesai (lihat di bawah).
+6. ⬜ Context menu Explorer "Protect with Valcanum"
+7. ⬜ Hotkeys global (buka app, toggle, lock, unlock + auto-buka Explorer)
+8. ⬜ Efek suara konfirmasi lock/unlock
+9. ⬜ System tray + opsi sembunyikan notifikasi
+10. ⬜ Lupa password untuk Mode Encryption — **butuh redesain skema**
+    (envelope encryption), tidak bisa ditambahkan begitu saja untuk
+    file yang sudah terlanjur terenkripsi dengan skema lama.
+11. ⬜ Whitelist proses tepercaya — **kemungkinan besar tidak feasible**
+    tanpa driver filter filesystem tingkat kernel, perlu klarifikasi
+    ulang maksudnya sebelum dikerjakan.
+
+## Fitur Baru: Halaman About
+
+Menu **"ℹ About"** baru di sidebar — menampilkan nama aplikasi, versi
+saat ini, tagline, ringkasan singkat fitur, teknologi yang dipakai
+(Python, CustomTkinter, cryptography, argon2-cffi, fido2), dan catatan
+riwayat nama (sebelumnya Vaultix). Halaman statis murni, tidak
+menyentuh logika aplikasi.
+
+## Perbaikan Penting #12 (sidebar terpotong - Bahasa/Tema tidak terlihat)
+
+Bug: dropdown Tema (dan kadang Bahasa) di bagian bawah sidebar tidak
+terlihat/tidak bisa diklik saat jendela pertama kali dibuka, terutama
+setelah menu "About" ditambahkan (sidebar jadi 6 menu navigasi). Trik
+lama (elemen "spacer" untuk mendorong Bahasa/Tema ke bawah sidebar)
+tidak reliable ketika total konten sidebar lebih tinggi daripada
+jendela - elemennya bisa "terdorong" keluar area yang terlihat tanpa
+cara untuk menjangkaunya.
+
+**Perbaikan**: seluruh isi sidebar (branding, vault switcher, menu
+navigasi, Bahasa, Tema) sekarang dibungkus dalam **area scrollable** -
+sama seperti perbaikan halaman Settings sebelumnya. Berapa pun
+tinggi/pendek jendela Anda, atau berapa pun jumlah vault/menu yang
+ada, semua bagian sidebar selalu bisa dijangkau lewat scroll. Tinggi
+jendela default juga sedikit dinaikkan supaya di kondisi normal jarang
+perlu scroll sama sekali.
+
+## Fitur Baru: Font Profesional (Segoe UI)
+
+Seluruh aplikasi sekarang konsisten memakai **Segoe UI** — font sistem
+bawaan Windows (selalu tersedia, tidak perlu di-bundle terpisah,
+sehingga selalu tampil benar di komputer mana pun). Sebelumnya ada
+sedikit inkonsistensi: widget CustomTkinter pakai font bawaannya
+sendiri (Roboto), sementara tabel `ttk.Treeview` pakai font default Tk
+yang berbeda. Sekarang keduanya diseragamkan lewat helper `AppFont()`
+yang dipakai di seluruh label/tombol, plus `ttk.Style` untuk tabel -
+tipografi jadi senada di semua elemen, kesan lebih rapi dan profesional.
+
+## Fitur Baru: Custom Theme / Skin Bernama
+
+Dropdown **"Color Theme / Skin"** di halaman Settings. Enam pilihan
+tersedia (5 tema baru + 1 default):
+
+| Nama | Nuansa |
+|---|---|
+| **Ocean Blue** (default) | Biru — tampilan awal Valcanum |
+| **Red Moon** | Merah & hitam elegan |
+| **Emerald Forest** | Hijau nature/forest |
+| **Midnight Violet** | Ungu/indigo elegan |
+| **Sunset Amber** | Oranye/emas hangat |
+| **Arctic Teal** | Cyan/teal dingin & profesional |
+
+**Cara kerja teknis**: setiap tema mengganti warna aksen (dipakai di
+badge Dashboard, highlight menu sidebar aktif, seleksi tabel), warna
+background sidebar, dan basis warna tombol/switch (memakai salah satu
+dari 3 tema bawaan CustomTkinter yang sudah teruji - `blue`, `green`,
+`dark-blue` - sebagai fondasi, dipadukan dengan warna aksen kustom di
+atasnya). Badge status (hijau/kuning/merah untuk indikator
+baik/waspada/buruk) **sengaja tidak ikut berubah** di semua tema,
+supaya maknanya tetap konsisten dan tidak membingungkan.
+
+Ganti tema langsung diterapkan lewat rebuild UI otomatis (mekanisme
+yang sama dengan ganti bahasa) - tidak perlu restart aplikasi.
+
+## Pembaruan: Bahasa Penuh (Indonesia / English)
+
+Cakupan terjemahan yang sebelumnya terbatas (hanya sidebar, header, dan
+tombol utama) sekarang diperluas ke **hampir seluruh antarmuka**. Catatan
+"belum diterjemahkan" di bagian "Pilihan Bahasa" di atas sudah tidak
+berlaku. Total **338 key terjemahan** (ID dan EN sinkron, sudah
+diverifikasi tidak ada key yang hanya ada di satu bahasa).
+
+**Sudah ikut berganti bahasa:**
+- Semua halaman: Folders, Encryption, Dashboard, Activity, Settings, About
+  (termasuk SEMUA kartu di Settings yang sebelumnya tidak berubah).
+- Semua dialog: Password/PIN, Auto Lock, Clipboard Protection, Recovery
+  Key (buat, tampilkan, alur lupa password), Decoy Vault (aktifkan, kelola,
+  buka), Security Key, Tambah/Ganti Nama/Hapus Vault, Riwayat Akses Folder
+  (kedua tab), dialog sambutan saat pertama kali dibuka.
+- Pesan konfirmasi/error, judul dialog progres, ringkasan hasil aksi,
+  label status folder (Tersembunyi/Terkunci/Terenkripsi), nilai status di
+  Dashboard (mis. kekuatan password), dan pesan error dari fungsi backend
+  (FIDO2, audit log, dekripsi).
+
+**Sengaja tidak diterjemahkan:**
+- **Security Activity Log**: isi catatan kejadian (mis. "Folder dikunci:
+  ...") tersimpan sebagai teks saat kejadian terjadi, jadi tetap dalam
+  bahasa saat itu dicatat — bukan bahasa yang sedang aktif sekarang.
+- **Pesan "modul belum terinstall" saat startup**: muncul sebelum
+  pengaturan bahasa bisa dibaca, jadi ditampilkan dalam dua bahasa
+  sekaligus.
+- **Windows Hello**: fiturnya sedang dinonaktifkan, jadi teks internalnya
+  tidak pernah tampil.
+
 ## Dependensi
+
+Cara tercepat: `pip install -r requirements.txt`
+
+Atau manual:
 
 ```
 pip install customtkinter pywin32 cryptography argon2-cffi fido2
@@ -671,10 +801,10 @@ python main.py
 
 ```
 pip install pyinstaller customtkinter pywin32 cryptography argon2-cffi fido2
-pyinstaller --onefile --noconsole --name "Vaultix" main.py
+pyinstaller --onefile --noconsole --name "Valcanum" main.py
 ```
 
-File hasilnya ada di `dist\Vaultix.exe`.
+File hasilnya ada di `dist\Valcanum.exe`.
 
 ## Penggunaan
 

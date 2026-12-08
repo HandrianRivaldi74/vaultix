@@ -1,0 +1,6 @@
+# Valcanum - dependensi Python (Windows)
+customtkinter
+cryptography
+argon2-cffi
+fido2
+pywin32; sys_platform == "win32"
